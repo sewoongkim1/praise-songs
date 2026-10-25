@@ -58,7 +58,8 @@
       // 한글은 완성형(NFC)으로 통일 — 맥에서 온 자모분리(NFD) 이름이 섞이면
       // 같은 「시온찬양대」가 콤보에 두 번 뜨고 필터·검색에서 갈린다(2026-09-20)
       song: (r.song || "").normalize("NFC"),
-      choir: (r.choir || "").normalize("NFC"),
+      // 공백도 통일 — 「실로암 찬양대」「실로암  찬양대」「가브리엘찬양대 」가 「실로암찬양대」와 따로 뜬다(2026-10-25)
+      choir: (r.choir || "").normalize("NFC").trim().replace(/\s+/g, " ").replace(/^([가-힣]+) 찬양대$/, "$1찬양대"),
       category: r.category || "기타",
       date: r.svc_date || r.date || "",
       duration: r.duration || fmtDur(sec),
@@ -151,7 +152,7 @@
     const m = new Map();
     ALL.forEach((s) => {
       if (state.cat !== "전체" && s.category !== state.cat) return;
-      if (s.choir && !m.has(s.choir)) m.set(s.choir, s.choirOrder);
+      if (s.choir && (!m.has(s.choir) || s.choirOrder < m.get(s.choir))) m.set(s.choir, s.choirOrder);
     });
     return [...m.entries()].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0], "ko")).map((e) => e[0]);
   }
