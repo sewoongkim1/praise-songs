@@ -16,4 +16,10 @@ update public.songs s
   from (select choir, min(choir_ordering) as o from public.songs where choir_ordering is not null group by choir) c
  where s.choir = c.choir and s.choir_ordering is null;
 
+-- ④ (2026-10-25 친구 「네」) 같은 이름인데 순서 값이 둘씩 남은 것(1·2 · 3·4 · 5·6 · 7·8)을 이름별 가장 앞 값으로 — 교회 어드민 「콤보 표시 순서」에 두 줄씩 뜨던 것.
+update public.songs s
+   set choir_ordering = c.o
+  from (select choir, min(choir_ordering) as o from public.songs where choir_ordering is not null group by choir) c
+ where s.choir = c.choir and s.choir_ordering is distinct from c.o and s.choir_ordering is not null;
+
 commit;
