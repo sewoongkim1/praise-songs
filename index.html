@@ -26,8 +26,8 @@
   <meta name="apple-mobile-web-app-title" content="찬양아카이브" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="찬양 아카이브 | 오직 성경, 말씀이 답이다!" />
-  <meta property="og:description" content="주의 말씀은 내 발에 등이요 내 길에 빛이니이다" />
+  <meta property="og:title" content="찬양 아카이브 | 예수님의 제자로 자라는 교회" />
+  <meta property="og:description" content="오직 사랑 안에서 참된 것을 하여 범사에 그에게까지 자랄지라 그는 머리니 곧 그리스도라" />
   <meta property="og:image" content="https://worship.onlybible.kr/og-cover.png?v=2" />
   <meta property="og:image:secure_url" content="https://worship.onlybible.kr/og-cover.png?v=2" />
   <meta property="og:image:type" content="image/png" />
@@ -48,9 +48,23 @@
       <img id="splash-logo" src="https://summer.onlybible.kr/logo3.png" alt="고척교회" />
       <div class="splash-title">고척교회 찬양 아카이브</div>
       <div class="splash-sub">오직 성경, 말씀이 답이다!</div>
-      <div class="splash-ver">v1.55</div>
+      <div class="splash-ver">v1.56</div>
     </div>
   </div>
+  <script>
+    // 올해 표어 — 기기 날짜가 from 이상이면 스플래시가 저절로 바뀐다(그 전에는 위에 적힌 2026 표어). 미리 보기 ?motto=2027
+    // 해가 바뀌면 여기와 위 og:title · og:description 을 함께 고친다(암송 앱은 index.html YEAR_MOTTO).
+    (function () {
+      try {
+        var y = { from: '2027-01-01', year: '2027', motto: '예수님의 제자로 자라는 교회' }
+        var d = new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n }
+        var ymd = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate())
+        var see = /[?&]motto=(\d{4})(?:&|$)/.exec(location.search)
+        if (ymd < y.from && !(see && see[1] === y.year)) return
+        document.querySelector('#splash .splash-sub').textContent = y.motto
+      } catch (e) {}
+    })()
+  </script>
   <script>
     window.__splashStart = Date.now(); // 최소 노출 시간 계산용
     window.hideSplash = function () {
