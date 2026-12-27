@@ -41,11 +41,42 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20260903a" />
+<style>
+/* 새해 줄기 스플래시(2027-01-01~02-28) — 암송 앱 style.css #splash.ny-c 와 같은 꼴. #splash 에 ny-c 가 붙었을 때만 걸린다. */
+.ny-stem, .ny-tx { display: none; }
+#splash.ny-c { --t: calc(env(safe-area-inset-top, 0px) + clamp(22px, 6.6vh, 76px)); --m: clamp(56px, 10vh, 86px); overflow: hidden; background: #d8ebf5; align-items: stretch; }
+#splash.ny-c .splash-inner { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 420px; padding: calc(var(--t) + var(--m) * .3) 12px calc(env(safe-area-inset-bottom, 0px) + 22px) 158px; text-align: left; color: #12305c; word-break: keep-all; }
+#splash.ny-c #splash-logo, #splash.ny-c .splash-title, #splash.ny-c .splash-sub { display: none; }
+#splash.ny-c .ny-stem { display: block; position: absolute; left: 0; top: var(--t); bottom: 0; width: 170px; }
+#splash.ny-c .ny-stem img { position: absolute; top: 0; left: calc(102px - var(--m) / 2); width: var(--m); height: auto; aspect-ratio: 108 / 132; }
+#splash.ny-c .ny-stem svg { position: absolute; left: 0; top: calc(var(--m) * 1.2); height: calc(100% - var(--m) * 1.2); overflow: hidden; animation: nyStem 1.15s cubic-bezier(.35, 0, .3, 1) both; }
+.ny-stem-line { fill: none; stroke: #3c7d49; stroke-width: 7; stroke-linecap: round; }
+.ny-stem-leaf { fill: #3c7d49; }
+#splash.ny-c .ny-tx { display: block; font-family: 'Gowun Batang', serif; font-size: 18px; line-height: 1.3; }
+.ny-tx b { font-size: 20px; }
+.ny-tx .mo { margin-top: clamp(12px, 6.4vh, 64px); font-weight: 700; font-size: clamp(27px, min(8.5vw, 4vh), 35px); line-height: 1.36; letter-spacing: -.5px; white-space: pre-line; }
+.ny-tx .ve { margin-top: clamp(12px, 3vh, 28px); font-size: clamp(16px, 2.15vh, 19px); line-height: clamp(1.5em, 3.7vh, 1.72em); white-space: pre-line; }
+.ny-tx .rf { margin-top: clamp(6px, 1.2vh, 12px); font-weight: 700; font-size: 16px; color: #2f6b3c; }
+#splash.ny-c .splash-ver { margin-top: auto; opacity: 1; color: #3f5677; }
+@media (max-height: 480px) { #splash.ny-c .splash-inner { max-width: 760px; } .ny-tx .mo, .ny-tx .ve { white-space: normal; } }
+@keyframes nyStem { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { #splash.ny-c .ny-stem svg { animation: none; } }
+</style>
 </head>
 <body>
   <div id="splash">
     <div class="splash-inner">
       <img id="splash-logo" src="https://summer.onlybible.kr/logo3.png" alt="고척교회" />
+      <!-- 새해 줄기 판(ny-c)에서만 보인다 · 엡 4:15 — 줄기가 자라 교회 마크(머리 되신 그리스도)에 닿는다 -->
+      <div class="ny-stem" aria-hidden="true"><svg width="170" height="100%"><path class="ny-stem-line" d="M84 1240C112 1100 78 798 70 678C62 558 104 478 92 368C80 268 74 218 90 138C98 96 102 52 102 0"/><path class="ny-stem-leaf" d="M92 1010c6.6 -37.4 28.6 -52.8 57.2 -55c2.2 30.8 -17.6 55 -57.2 55zM86 900c-6.6 -37.4 -28.6 -52.8 -57.2 -55c-2.2 30.8 17.6 55 57.2 55zM77 790c6.6 -37.4 28.6 -52.8 57.2 -55c2.2 30.8 -17.6 55 -57.2 55zM70 690c-6.6 -37.4 -28.6 -52.8 -57.2 -55c-2.2 30.8 17.6 55 57.2 55zM72 598c6.3 -35.7 27.3 -50.4 54.6 -52.5c2.1 29.4 -16.8 52.5 -54.6 52.5zM84 518c-6.6 -37.4 -28.6 -52.8 -57.2 -55c-2.2 30.8 17.6 55 57.2 55zM97 434c6 -34 26 -48 52 -50c2 28 -16 50 -52 50zM91 344c-6 -34 -26 -48 -52 -50c-2 28 16 50 52 50zM79 252c5.4 -30.6 23.4 -43.2 46.8 -45c1.8 25.2 -14.4 45 -46.8 45zM87 158c-5.1 -28.9 -22.1 -40.8 -44.2 -42.5c-1.7 23.8 13.6 42.5 44.2 42.5zM98 84c3.7 -21.1 16.1 -29.8 32.2 -31c1.2 17.4 -9.9 31 -32.2 31z"/></svg><img src="logo-mark.png" alt="" /></div>
+      <div class="ny-tx"><b>고척교회</b><div>찬양 아카이브</div><div>2027년</div><div class="mo">예수님의
+제자로
+자라는 교회</div><div class="ve">오직 사랑 안에서
+참된 것을 하여
+범사에 그에게까지
+자랄지라
+그는 머리니
+곧 그리스도라</div><div class="rf">에베소서 4:15</div></div>
       <div class="splash-title">고척교회 찬양 아카이브</div>
       <div class="splash-sub">오직 성경, 말씀이 답이다!</div>
       <div class="splash-ver">v1.56</div>
@@ -59,6 +90,11 @@
         var y = { from: '2027-01-01', year: '2027', motto: '예수님의 제자로 자라는 교회' }
         var d = new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n }
         var ymd = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate())
+        // 새해 줄기 판 — 2/28 까지(기기 날짜). 그 뒤에는 평소 스플래시에 새 표어. 이 화면만 미리 보기 ?splash=c · 끄려면 아래 until 을 '' 로
+        var until = '2027-02-28'
+        if (/[?&]splash=c(?:&|$)/.test(location.search) || (ymd >= y.from && ymd <= until)) {
+          document.getElementById('splash').className += ' ny-c'
+        }
         var see = /[?&]motto=(\d{4})(?:&|$)/.exec(location.search)
         if (ymd < y.from && !(see && see[1] === y.year)) return
         document.querySelector('#splash .splash-sub').textContent = y.motto
